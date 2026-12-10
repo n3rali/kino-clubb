@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>*** MY LOGIN PAGE ***</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="counter.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+  <h1>WELCOME TO MY HOMEPAGE</h1>
+  <p class="welcome">Welcome to my very own homepage!!!</p>
+
+  <div class="marquee">
+    <span>
+      ★ Greetings, fellow Internet traveler! ★ This page is devoted to my brand new login system ★
+      Registration is free, but only for nice people! ★ Don't forget to sign my guestbook!!! ★
+      This site is best viewed in Netscape Navigator 3.0 ★
+    </span>
+  </div>
+
+  <h2 class="section" id="login">★ LOG IN ★</h2>
+  <form class="box" action="/login" method="post">
+    <input type="hidden" name="next" value="">
+    <div class="row">
+      <label for="login-email">E-mail address:</label>
+      <input type="email" id="login-email" name="email" autocomplete="email" maxlength="64" data-count required>
+    </div>
+    <div class="row">
+      <label for="login-password">Password:</label>
+      <input type="password" id="login-password" name="password" autocomplete="current-password" maxlength="64" data-count required>
+    </div>
+    <button type="submit" class="btn">Log In</button>
+    <p class="hint">E-mail: up to 64 characters. Password: up to 64.<br>
+    Forgot your password? No problem — <a href="mailto:admin@example.com">send me an e-mail!</a></p>
+  </form>
+
+  <hr class="rainbow">
+
+  <h2 class="section" id="signup">★ SIGN UP ★ <span class="new blink">NEW!</span></h2>
+  <form class="box" action="/register" method="post">
+    <input type="hidden" name="next" value="">
+    <div class="row">
+      <label for="reg-name">Name:</label>
+      <input type="text" id="reg-name" name="name" autocomplete="name" maxlength="100" data-count required>
+    </div>
+    <div class="row">
+      <label for="reg-email">E-mail address:</label>
+      <input type="email" id="reg-email" name="email" autocomplete="email" maxlength="64" data-count required>
+    </div>
+    <div class="row">
+      <label for="reg-password">Password:</label>
+      <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" maxlength="64" data-count required>
+    </div>
+    <div class="row">
+      <label for="reg-password-confirm">Repeat password:</label>
+      <input type="password" id="reg-password-confirm" name="password_confirm" autocomplete="new-password" minlength="8" maxlength="64" data-count required>
+    </div>
+    <button type="submit" class="btn">Sign Up</button>
+    <p class="hint">Name: up to 100 characters. E-mail: up to 64. Password: 8 to 64 characters. No way around it!!!</p>
+  </form>
+
+  <hr class="rainbow">
+
+  <div class="uc"><span>UNDER CONSTRUCTION!</span></div>
+
+  <div class="footer">
+    <p class="blink">This site is updated all the time!!! Come back soon!!!</p>
+    <p>
+      Sign my <a href="#">guestbook</a>! ·
+      <a href="#">See who already signed</a> ·
+      <a href="mailto:admin@example.com">Send me an e-mail!</a>
+    </p>
+    <p>★ <a href="/film.html">Visit Reel Society — my film club</a> ★</p>
+    <p>★ <a href="/market">Visit my secret marketplace</a> ★</p>
+    <p>
+      The «Cool Homepages» Web Ring:
+      [ <a href="#">&larr; Back</a> | <a href="#">Random Site</a> | <a href="#">Next &rarr;</a> | <a href="#">List</a> ]
+    </p>
+    <p>You are visitor # <span class="counter">000042</span> since 1996</p>
+
+    <div class="badges">
+      <span class="badge badge--ns">Netscape<br>NOW!</span>
+      <span class="badge badge--html">HTML 3.2</span>
+      <span class="badge badge--note">Made with<br>Notepad</span>
+    </div>
+
+    <p>Last updated: October 12, 1996 · © 1996 John Doe, all rights reserved!!!</p>
+    <p>
+      This site is best viewed in Netscape Navigator 3.0 at 800×600<br>
+      ♫ Now playing: best_song.mid
+    </p>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var next = new URLSearchParams(location.search).get("next");
+    if (!next || next[0] !== "/" || next[1] === "/") return;
+    document.querySelectorAll('input[name="next"]').forEach(function (el) { el.value = next; });
+  })();
+</script>
+</body>
+</html>
